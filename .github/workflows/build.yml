@@ -10,6 +10,11 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      paper_version:
+        description: 'Paper API version (vi du: 26.2-R0.1-SNAPSHOT hoac phien ban Paper/Spigot tuong ung)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -39,12 +44,19 @@ jobs:
             echo "pom_path=sinsuit/plugin/pom.xml" >> $GITHUB_OUTPUT
             echo "target_dir=sinsuit/plugin/target" >> $GITHUB_OUTPUT
           else
-            echo "Không tìm thấy plugin/pom.xml"
+            echo "Khong tim thay plugin/pom.xml"
             exit 1
           fi
 
       - name: Build with Maven
-        run: mvn -B -f ${{ steps.locate.outputs.pom_path }} clean package
+        env:
+          PAPER_VERSION_OVERRIDE: ${{ inputs.paper_version }}
+        run: |
+          if [ -n "$PAPER_VERSION_OVERRIDE" ]; then
+            mvn -B -f "${{ steps.locate.outputs.pom_path }}" -Dpaper.version="$PAPER_VERSION_OVERRIDE" clean package
+          else
+            mvn -B -f "${{ steps.locate.outputs.pom_path }}" clean package
+          fi
 
       - name: Upload SinSuit .jar artifact
         uses: actions/upload-artifact@v4
