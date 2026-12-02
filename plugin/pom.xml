@@ -12,10 +12,9 @@
   <description>Henshin 8 Deadly Sins armor system</description>
 
   <properties>
-    <!-- Java 25 -->
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- Paper API cho Minecraft 26.2. Neu Paper dat ten ban build khac, chi sua dong nay. -->
+    <!-- Thay bang phien ban paper-api co tren https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/ -->
     <paper.version>26.2-R0.1-SNAPSHOT</paper.version>
   </properties>
 
