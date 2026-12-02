@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "sinsuit:core_sloth"
+      }
+    },
+    "title": {
+      "text": "Henshin!"
+    },
+    "description": {
+      "text": "Biến hình lần đầu bằng Henshin Belt và một Core Đại Tội"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "henshin": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

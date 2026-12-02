@@ -1,0 +1,250 @@
+# ============================================================
+#  SinSuit - Henshin 8 Dai Toi   (Minecraft 26.2 / Java 25)
+#  Moi thong so deu chinh duoc. /sinsuit reload de ap dung.
+# ============================================================
+debug: false            # true = log chi tiet + bo qua cooldown henshin (de test)
+
+henshin:
+  enabled-worlds: []              # rong = tat ca the gioi
+  cooldown-seconds: 8
+  require-belt-offhand: true      # Belt phai nam o tay phu
+  phase1-ticks: 36                # Giai doan 1: khoa nhip & tu luc
+  phase2-ticks: 30                # Giai doan 2: xe khong gian, tia 4 chieu
+  phase3-ticks: 26                # Giai doan 3: bung no & khoac giap
+  sloth-hold-ticks: 16            # Rieng Sloth: khoang LANG im truoc khi bung no
+  max-particles-per-tick: 240     # tran particle cho chuoi henshin
+  duration-seconds: 0             # 0 = giu giap den khi tu giai bien
+  allow-gliding: false            # cho phep bien hinh khi dang luot elytra
+  grant-advancement: true         # cap advancement neu data pack co
+
+combat:
+  sonic-boom-multiplier: 0.05     # Sonic Boom bo qua giap -> nhan he so nay
+  swarm-radius: 14.0              # ban kinh dem ke dich (Enemy) quanh nguoi choi
+  swarm-reduction-per-enemy: 0.045
+  swarm-min-factor: 0.20          # sat san giam: sat thuong khong xuong duoi 20%... nhan he so nay toi thieu
+  max-damage-per-hit: 24.0        # tran sat thuong goc moi don (truoc giap)
+  absorb-converted-pct: 0.25      # % sat thuong bi chan -> hap thu (trai tim vang)
+  max-absorption: 80.0
+  cleave-radius: 4.5              # don danh lan sang ke dich ke ben
+  cleave-max-targets: 12
+  cancel-hunger-loss: true
+  envy-reflect-pct: 0.40
+  void-hit-cap: 12.0
+  wrath-stack-bonus: 0.06         # +6% sat thuong moi stack
+  wrath-max-stacks: 12
+
+debuffs:
+  cleanse-interval-ticks: 5
+  blocked:                        # ten effect (lowercase, khong namespace)
+    - wither
+    - poison
+    - weakness
+    - slowness
+    - blindness
+    - darkness
+    - mining_fatigue
+    - hunger
+    - levitation
+    - nausea
+    - unluck
+    - infested
+    - oozing
+    - weaving
+    - wind_charged
+
+hidden-effects:                   # hieu ung an icon + an particle (khong rac HUD)
+  night-vision: true
+  fire-resistance: true
+  water-breathing: true
+  full-food: true
+
+aura:
+  interval-ticks: 3
+  max-particles-per-player: 14
+  idle-chance: 0.30               # xac suat phat aura nhe khi dung yen
+  min-move-delta: 0.04            # khoang di chuyen toi thieu (block) de tinh la dang di
+
+skills:                           # ky nang chu dong: Shift + F (doi tay)
+  cooldown-seconds: 12
+  damage: 18.0
+  radius: 9.0
+  sloth-idle-seconds: 4.0         # dung yen bao lau thi 'ngu say tich luc'
+  sloth-max-multiplier: 3.0       # dame nhan toi da khi thuc tinh
+  sloth-awaken-seconds: 7
+
+warden-test:
+  max-count: 20
+  radius: 11.0
+  anger: 80
+
+# --- Chi so nen (cong them len base cua nguoi choi) ---
+# health = cong them vao MAX_HEALTH (20 + gia tri). armor/toughness cong thang.
+# move-speed = ADD_SCALAR (0.25 = +25%). damage-taken = he so nhan sat thuong nhan vao.
+# cleave = % sat thuong lan sang ke dich ke ben. lifesteal = % sat thuong hoi mau.
+# Nhuoc diem gan voi tung Dai Toi (can bang uu/nhuoc). Moi bo giap manh o mot huong, yeu o huong doi lap.
+drawbacks:
+  # Sloth: het thuc tinh thi kiet suc
+  sloth-exhaust-seconds: 5
+  sloth-exhaust-damage-mult: 0.7
+  sloth-exhaust-taken-mult: 1.5
+  sloth-exhaust-speed: -0.35
+  # Envy: can doi thu. Dung mot minh dame x0.55, du envy-crowd-count ke dich quanh thi dame x1.0. Sonic Boom khong phan chieu duoc (nhan x2)
+  envy-alone-damage-mult: 0.55
+  envy-crowd-count: 6
+  envy-sonic-boom-extra: 2.0
+  # Wrath: tra gia bang mau, HP/giay mat moi stack (khong tu giet minh, toi thieu con 1 HP)
+  wrath-blood-per-stack: 0.6
+  # Gluttony: doi khat. Khong co ke dich trong ban kinh thi mat HP/giay xuong toi san % mau
+  gluttony-starve-hp-per-sec: 3.0
+  gluttony-starve-radius: 8.0
+  gluttony-starve-floor-pct: 0.30
+  # Pride: sup do khi bi thuong nang
+  pride-low-hp-threshold: 0.5
+  pride-low-hp-damage-mult: 0.7
+  pride-low-hp-taken-mult: 1.25
+  # Greed: tuyet ky ton cap XP
+  greed-skill-xp-levels: 3
+  # Lust: tuyet ky hien te % max HP
+  lust-skill-hp-cost-pct: 0.15
+  # Void: khong the hoi mau (0 = hoan toan), hap thu giap vang con 50%
+  void-heal-mult: 0.0
+  void-absorb-mult: 0.5
+
+# --- Chi so nen (cong them len base cua nguoi choi) ---
+# health = cong them vao MAX_HEALTH (20 + gia tri). armor/toughness cong thang.
+# move-speed = ADD_SCALAR (0.25 = +25%). damage-taken = he so nhan sat thuong nhan vao.
+# cleave = % sat thuong lan sang ke dich ke ben. lifesteal = % sat thuong hoi mau.
+stats:
+  default:
+    health: 380
+    armor: 30
+    toughness: 20
+    attack-damage: 36
+    attack-speed: 1.5
+    move-speed: 0.25
+    knockback-resistance: 1.0
+    damage-taken: 0.70
+    cleave: 0.45
+    lifesteal: 0.0
+    regen-per-second: 4.0
+  # LUOI: chiu don cuc trau + hoi mau khi ngu, nhung cham, danh yeu khi chua thuc tinh
+  sloth:
+    health: 480
+    attack-damage: 30
+    attack-speed: 0.5
+    move-speed: 0.05
+    damage-taken: 0.50
+    cleave: 0.40
+    regen-per-second: 6.0
+  # THAM LAM: song nho cuop; khong tu hoi mau, mong hon
+  greed:
+    health: 300
+    attack-damage: 38
+    move-speed: 0.20
+    damage-taken: 0.90
+    lifesteal: 0.14
+    regen-per-second: 0.0
+  # PHAN NO: sat thuong dinh cao, chiu dung kem, mat mau khi cuong no
+  wrath:
+    health: 300
+    attack-damage: 55
+    attack-speed: 1.2
+    move-speed: 0.18
+    damage-taken: 0.95
+    cleave: 0.70
+    regen-per-second: 0.0
+  # GHEN TI: phan don + gioi khi bi vay, yeu khi dung mot minh
+  envy:
+    health: 380
+    attack-damage: 32
+    move-speed: 0.30
+    damage-taken: 0.60
+    regen-per-second: 2.0
+  # THAM AN: trau nhat, hut mau manh, nhung cham chap va doi khat
+  gluttony:
+    health: 600
+    attack-damage: 32
+    attack-speed: 0.0
+    move-speed: 0.05
+    damage-taken: 0.60
+    lifesteal: 0.08
+    regen-per-second: 0.0
+  # DUC VONG: nhanh, hut mau, khong che; mong manh va hien te mau de dung tuyet ky
+  lust:
+    health: 240
+    armor: 20
+    toughness: 10
+    attack-damage: 34
+    move-speed: 0.30
+    damage-taken: 0.80
+    lifesteal: 0.10
+    regen-per-second: 0.0
+  # KIEU HANH: manh nhat khi day mau, sup do khi bi thuong
+  pride:
+    health: 420
+    attack-damage: 42
+    move-speed: 0.22
+    damage-taken: 0.60
+    regen-per-second: 1.0
+  # HU VO: nhanh + sat thuong cao + tran sat thuong 12/don, nhung khong the hoi mau, rat it mau
+  void:
+    health: 200
+    attack-damage: 40
+    move-speed: 0.40
+    damage-taken: 0.45
+    regen-per-second: 0.0
+
+# =====================================================================
+#  BOSS KHIEU CHIEN: dung Sigil (chuot phai vao 1 khoi dat) -> xay san dau -> trieu hoi boss
+#  Chet/thang -> dem nguoc -> phuc hoi nguyen trang dia hinh.
+# =====================================================================
+boss:
+  arena-radius: 16                 # 10..30
+  arena-height: 14                 # tran vo hinh (barrier) o do cao nay
+  wall-height: 7
+  build-blocks-per-tick: 700       # toc do xay (chong lag)
+  restore-blocks-per-tick: 900
+  join-radius: 12.0                # nguoi choi trong ban kinh nay luc khieu chien se tham gia
+  summon-delay-ticks: 80
+  restore-delay-seconds: 12        # sau khi ket thuc, doi bao lau roi phuc hoi
+  time-limit-seconds: 900          # het gio = thua
+  ability-cooldown-seconds: 7.0    # nhip dung chieu co ban (phase sau nhanh hon)
+  minion-cap: 6
+  keep-inventory-in-arena: true    # chet trong san dau khong mat do
+  require-suit: false              # true = phai dang mac giap Henshin moi khieu chien duoc
+  challenge-cooldown-seconds: 30
+  reward-core-chance: 0.01         # ti le roi Core (ngoc bien hinh) cua Dai Toi do: 1%
+  loot-rolls-min: 3                # so lan quay loot moi boss
+  loot-rolls-max: 6
+  # Bang loot: "VAT_PHAM min-max trong_so". Trong so cang cao cang de ra.
+  # Belt va Sigil KHONG co trong loot: admin/console cap bang /sinsuit give.
+  loot:
+    - DIAMOND 2-6 20
+    - EMERALD 4-16 20
+    - GOLD_INGOT 8-24 25
+    - IRON_INGOT 8-24 25
+    - EXPERIENCE_BOTTLE 8-24 20
+    - ENDER_PEARL 2-8 15
+    - OBSIDIAN 4-12 15
+    - GOLDEN_APPLE 1-3 15
+    - ANCIENT_DEBRIS 1-2 8
+    - NETHERITE_SCRAP 1-3 8
+    - ECHO_SHARD 1-3 8
+    - BLAZE_ROD 2-6 10
+    - TOTEM_OF_UNDYING 1 4
+    - ENCHANTED_GOLDEN_APPLE 1 3
+    - NETHERITE_INGOT 1 3
+    - NETHER_STAR 1 2
+  reward-xp: 1500                  # XP chia cho moi nguoi tham gia
+
+# health > 1024 duoc ho tro: boss co toi da 1024 HP vat ly, sat thuong nhan vao duoc chia lai.
+# damage = sat thuong goc cua chieu thuc (truoc giap). scale = kich thuoc. speed = he so toc do.
+bosses:
+  sloth:    {health: 2600, damage: 26, scale: 1.7, speed: 0.80, armor: 20}
+  greed:    {health: 2200, damage: 24, scale: 1.9, speed: 1.00, armor: 20}
+  wrath:    {health: 2400, damage: 32, scale: 1.5, speed: 1.15, armor: 12}
+  envy:     {health: 2000, damage: 24, scale: 1.9, speed: 1.10, armor: 20}
+  gluttony: {health: 3000, damage: 26, scale: 2.0, speed: 0.90, armor: 24}
+  lust:     {health: 1800, damage: 22, scale: 1.8, speed: 1.00, armor: 10}
+  pride:    {health: 2800, damage: 30, scale: 1.9, speed: 1.00, armor: 26}
+  void:     {health: 1800, damage: 34, scale: 1.6, speed: 1.30, armor: 8}

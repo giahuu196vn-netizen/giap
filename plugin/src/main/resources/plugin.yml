@@ -1,0 +1,20 @@
+name: SinSuit
+version: '${project.version}'
+main: dev.sinsuit.SinSuitPlugin
+api-version: '26.2'
+description: Henshin 8 Dai Toi - giap bien hinh Kamen Rider style
+authors: [SinSuit]
+
+commands:
+  sinsuit:
+    description: Quan ly he thong Henshin 8 Dai Toi
+    usage: /<command> <give|henshin|revert|warden|clearwardens|list|info|reload>
+    aliases: [henshin, ss]
+
+permissions:
+  sinsuit.use:
+    description: Duoc phep bien hinh bang Belt + Core
+    default: true
+  sinsuit.admin:
+    description: Lenh quan tri / test (give, henshin, warden, reload)
+    default: op
