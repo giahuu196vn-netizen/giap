@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       paper_version:
-        description: 'Paper API version (vi du: 26.2-R0.1-SNAPSHOT hoac phien ban Paper/Spigot tuong ung)'
+        description: 'Paper API version (nhap phien ban cu the, "latest" de lay ban moi nhat, hoac de trong de tu do)'
         required: false
         default: ''
 
@@ -48,15 +48,43 @@ jobs:
             exit 1
           fi
 
-      - name: Build with Maven
+      - name: Resolve Paper API version
+        id: resolve_paper
         env:
-          PAPER_VERSION_OVERRIDE: ${{ inputs.paper_version }}
+          PAPER_INPUT: ${{ inputs.paper_version }}
         run: |
-          if [ -n "$PAPER_VERSION_OVERRIDE" ]; then
-            mvn -B -f "${{ steps.locate.outputs.pom_path }}" -Dpaper.version="$PAPER_VERSION_OVERRIDE" clean package
-          else
-            mvn -B -f "${{ steps.locate.outputs.pom_path }}" clean package
+          POM_FILE="${{ steps.locate.outputs.pom_path }}"
+          DEFAULT_VER=$(sed -n 's/.*<paper\.version>\(.*\)<\/paper\.version>.*/\1/p' "$POM_FILE" | head -n 1)
+
+          if [ -n "$PAPER_INPUT" ] && [ "$PAPER_INPUT" != "latest" ]; then
+            echo "resolved_version=$PAPER_INPUT" >> $GITHUB_OUTPUT
+            echo "Using manual paper.version=$PAPER_INPUT"
+            exit 0
           fi
+
+          METADATA_URL="https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml"
+          XML=$(curl -fsSL "$METADATA_URL")
+
+          if [ "$PAPER_INPUT" = "latest" ]; then
+            PICKED=$(echo "$XML" | sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' | tail -n 1)
+          else
+            PREFIX=$(echo "$DEFAULT_VER" | sed -E 's/^([0-9]+\.[0-9]+).*/\1/')
+            PICKED=$(echo "$XML" | sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' | grep -F "$PREFIX" | tail -n 1)
+            if [ -z "$PICKED" ]; then
+              PICKED=$(echo "$XML" | sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' | tail -n 1)
+            fi
+          fi
+
+          if [ -z "$PICKED" ]; then
+            echo "Khong lay duoc danh sach phien ban paper-api tu maven-metadata.xml"
+            exit 1
+          fi
+
+          echo "resolved_version=$PICKED" >> $GITHUB_OUTPUT
+          echo "Resolved paper.version=$PICKED"
+
+      - name: Build with Maven
+        run: mvn -B -f "${{ steps.locate.outputs.pom_path }}" -Dpaper.version="${{ steps.resolve_paper.outputs.resolved_version }}" clean package
 
       - name: Upload SinSuit .jar artifact
         uses: actions/upload-artifact@v4
