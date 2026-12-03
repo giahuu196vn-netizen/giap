@@ -1,52 +1,41 @@
 package dev.sinsuit;
 
-import org.bukkit.Location;
+import java.util.UUID;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitTask;
 
-/** Trang thai runtime cua 1 nguoi choi dang henshin. Chi truy cap tren main thread. */
-public final class SuitState {
-    public final Sin sin;
-    public final long startedAt = System.currentTimeMillis();
+public class SuitState {
+    private final UUID playerId;
+    private Sin activeSin;
+    private boolean transforming;
+    private boolean henshinActive;
+    private ItemStack savedBelt;
+    private int savedBeltSlot;
+    private double wrathStacks;
+    private long lastSkillTime;
+    private double bonusDamageMultiplier = 1.0;
+    private double bonusDefenseMultiplier = 1.0;
 
-    /** true trong luc chay chuoi henshin (bat tu). */
-    public volatile boolean transforming = true;
-    /** true khi giap da duoc khoac. */
-    public volatile boolean equipped = false;
-
-    public ItemStack[] originalArmor;
-    public BukkitTask sequenceTask;
-    public long expiresAt = 0L;
-
-    // ---- chung ----
-    public int swarm = 0;
-    public long skillReadyAt = 0L;
-    public long invulnUntil = 0L;
-    public long mirrorUntil = 0L;
-    public Location auraLast;
-    public long auraTick = 0L;
-
-    // ---- Sloth ----
-    public Location lastPos;
-    public long idleSince = System.currentTimeMillis();
-    public boolean sleeping = false;
-    public long awakenUntil = 0L;
-    public double awakenMult = 1.0;
-    public long exhaustUntil = 0L;
-
-    // ---- Wrath ----
-    public int wrathStacks = 0;
-    public long wrathLastHit = 0L;
-    public long wrathLastGain = 0L;
-
-    // ---- Void ----
-    public double voidCharge = 0.0;
-
-    public SuitState(Sin sin) {
-        this.sin = sin;
+    public SuitState(UUID playerId) {
+        this.playerId = playerId;
     }
 
-    public boolean isAwakened(long now) {
-        return now < awakenUntil;
-    }
+    public UUID getPlayerId() { return playerId; }
+    public Sin getActiveSin() { return activeSin; }
+    public void setActiveSin(Sin activeSin) { this.activeSin = activeSin; }
+    public boolean isTransforming() { return transforming; }
+    public void setTransforming(boolean transforming) { this.transforming = transforming; }
+    public boolean isHenshinActive() { return henshinActive; }
+    public void setHenshinActive(boolean henshinActive) { this.henshinActive = henshinActive; }
+    public ItemStack getSavedBelt() { return savedBelt; }
+    public void setSavedBelt(ItemStack savedBelt) { this.savedBelt = savedBelt; }
+    public int getSavedBeltSlot() { return savedBeltSlot; }
+    public void setSavedBeltSlot(int savedBeltSlot) { this.savedBeltSlot = savedBeltSlot; }
+    public double getWrathStacks() { return wrathStacks; }
+    public void setWrathStacks(double wrathStacks) { this.wrathStacks = wrathStacks; }
+    public long getLastSkillTime() { return lastSkillTime; }
+    public void setLastSkillTime(long lastSkillTime) { this.lastSkillTime = lastSkillTime; }
+    public double getBonusDamageMultiplier() { return bonusDamageMultiplier; }
+    public void setBonusDamageMultiplier(double bonusDamageMultiplier) { this.bonusDamageMultiplier = bonusDamageMultiplier; }
+    public double getBonusDefenseMultiplier() { return bonusDefenseMultiplier; }
+    public void setBonusDefenseMultiplier(double bonusDefenseMultiplier) { this.bonusDefenseMultiplier = bonusDefenseMultiplier; }
 }
