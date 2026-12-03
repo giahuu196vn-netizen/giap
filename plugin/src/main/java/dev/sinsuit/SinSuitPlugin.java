@@ -12,6 +12,7 @@ public final class SinSuitPlugin extends JavaPlugin {
     private AuraTask aura;
     private WardenTester wardens;
     private BossManager bosses;
+    private BeltKeeper belts;
 
     @Override
     public void onEnable() {
@@ -23,7 +24,8 @@ public final class SinSuitPlugin extends JavaPlugin {
         this.aura = new AuraTask(this);
         this.wardens = new WardenTester(this);
         this.bosses = new BossManager(this);
-        bosses.recover();   // phuc hoi san dau con sot sau crash
+        this.belts = new BeltKeeper(this);
+        bosses.recover();
 
         getServer().getPluginManager().registerEvents(new SuitListener(this), this);
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
@@ -38,14 +40,16 @@ public final class SinSuitPlugin extends JavaPlugin {
 
         manager.startTicker();
         aura.start();
-        getLogger().info("SinSuit bat: 8 Dai Toi san sang (Java " + Runtime.version().feature() + ").");
+        belts.start();
+        getLogger().info("SinSuit bat: 7 Dai Toi san sang (Java " + Runtime.version().feature() + ").");
     }
 
     @Override
     public void onDisable() {
         if (aura != null) aura.stop();
-        if (bosses != null) bosses.shutdown();     // phuc hoi dong bo moi san dau dang mo
-        if (manager != null) manager.shutdown();   // go giap + attribute moi nguoi choi
+        if (belts != null) belts.stop();
+        if (bosses != null) bosses.shutdown();
+        if (manager != null) manager.shutdown();
         getServer().getScheduler().cancelTasks(this);
     }
 
