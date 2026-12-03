@@ -9,10 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * 8 Dai Toi. Moi gia tri mang bang mau, particle, nhip hieu ung va vat lieu manh vo rieng.
- * tempo: he so nhan do dai cac giai doan henshin (nho = nhanh/gat, lon = cham/nang ne).
- */
+/** Seven selectable Sins. VOID remains as a compatibility value for old saves/config only. */
 public enum Sin {
     SLOTH("sloth", "Lười Biếng", "Giáp Ngủ Say", "Thức tỉnh bùng nổ", 0x6C7A93, 0xB07CFF,
             Particle.ASH, Particle.CLOUD, Material.DEEPSLATE, 1.0),
@@ -28,6 +25,7 @@ public enum Sin {
             Particle.HEART, Particle.CHERRY_LEAVES, Material.PINK_CONCRETE, 1.0),
     PRIDE("pride", "Kiêu Hãnh", "Giáp Vương Giả", "Uy áp quân vương", 0x7B3FE4, 0xF3E9FF,
             Particle.END_ROD, Particle.ENCHANT, Material.AMETHYST_BLOCK, 1.1),
+    /** Legacy-only: existing persisted Void suits still clean up safely; it is no longer obtainable. */
     VOID("void", "Hư Vô", "Giáp Tuyệt Vọng", "Hấp thụ hư không", 0x3A2A5E, 0x9B6BFF,
             Particle.REVERSE_PORTAL, Particle.SCULK_SOUL, Material.CRYING_OBSIDIAN, 1.3);
 
@@ -67,16 +65,16 @@ public enum Sin {
     public Particle mainParticle() { return mainParticle; }
     public Particle accentParticle() { return accentParticle; }
     public Material debris() { return debris; }
-    public double tempo() { return tempo; }
+    public double tempo() { return tempo * (this == VOID ? 1.0 : 1.2); }
 
-    private static final List<String> IDS = Arrays.stream(values()).map(Sin::id).toList();
-
+    private static final List<Sin> SELECTABLE = Arrays.stream(values()).filter(s -> s != VOID).toList();
+    private static final List<String> IDS = SELECTABLE.stream().map(Sin::id).toList();
+    public static List<Sin> selectableValues() { return SELECTABLE; }
     public static List<String> ids() { return IDS; }
 
     public static Optional<Sin> byId(String s) {
         if (s == null) return Optional.empty();
         String k = s.toLowerCase(Locale.ROOT);
-        for (Sin sin : values()) if (sin.id.equals(k)) return Optional.of(sin);
-        return Optional.empty();
+        return SELECTABLE.stream().filter(sin -> sin.id.equals(k)).findFirst();
     }
 }
