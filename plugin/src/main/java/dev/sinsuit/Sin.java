@@ -1,82 +1,52 @@
 package dev.sinsuit;
 
 import org.bukkit.Color;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
-
-/**
- * 8 Dai Toi. Moi gia tri mang bang mau, particle, nhip hieu ung va vat lieu manh vo rieng.
- * tempo: he so nhan do dai cac giai doan henshin (nho = nhanh/gat, lon = cham/nang ne).
- */
 public enum Sin {
-    SLOTH("sloth", "Lười Biếng", "Giáp Ngủ Say", "Thức tỉnh bùng nổ", 0x6C7A93, 0xB07CFF,
-            Particle.ASH, Particle.CLOUD, Material.DEEPSLATE, 1.0),
-    GREED("greed", "Tham Lam", "Giáp Kim Tham", "Cướp đoạt vô đáy", 0xD4A017, 0xFFE27A,
-            Particle.WAX_ON, Particle.END_ROD, Material.GOLD_BLOCK, 1.0),
-    WRATH("wrath", "Phẫn Nộ", "Giáp Huyết Nộ", "Cuồng nộ tích lũy", 0xB3121B, 0xFF6A1F,
-            Particle.FLAME, Particle.LAVA, Material.MAGMA_BLOCK, 0.8),
-    ENVY("envy", "Ghen Tị", "Giáp Lục Kính", "Phản chiếu đố kỵ", 0x1F9E5A, 0x9CFFC4,
-            Particle.SPORE_BLOSSOM_AIR, Particle.WARPED_SPORE, Material.EMERALD_BLOCK, 1.0),
-    GLUTTONY("gluttony", "Tham Ăn", "Giáp Thực Vương", "Nuốt chửng", 0xC26A1B, 0xFFC25A,
-            Particle.DRIPPING_HONEY, Particle.CRIMSON_SPORE, Material.HONEYCOMB_BLOCK, 1.2),
-    LUST("lust", "Dục Vọng", "Giáp Nhung Yêu", "Mê hoặc", 0xC2185B, 0xFF8AD0,
-            Particle.HEART, Particle.CHERRY_LEAVES, Material.PINK_CONCRETE, 1.0),
-    PRIDE("pride", "Kiêu Hãnh", "Giáp Vương Giả", "Uy áp quân vương", 0x7B3FE4, 0xF3E9FF,
-            Particle.END_ROD, Particle.ENCHANT, Material.AMETHYST_BLOCK, 1.1),
-    VOID("void", "Hư Vô", "Giáp Tuyệt Vọng", "Hấp thụ hư không", 0x3A2A5E, 0x9B6BFF,
-            Particle.REVERSE_PORTAL, Particle.SCULK_SOUL, Material.CRYING_OBSIDIAN, 1.3);
+    PRIDE("Kiêu Ngạo", Color.fromRGB(255, 215, 0), Color.fromRGB(255, 250, 200), Particle.END_ROD),
+    WRATH("Phẫn Nộ", Color.fromRGB(220, 20, 60), Color.fromRGB(255, 90, 30), Particle.FLAME),
+    GREED("Tham Lam", Color.fromRGB(255, 190, 0), Color.fromRGB(80, 255, 160), Particle.WAX_ON),
+    ENVY("Đố Kỵ", Color.fromRGB(0, 230, 170), Color.fromRGB(120, 100, 255), Particle.SOUL_FIRE_FLAME),
+    LUST("Dục Vọng", Color.fromRGB(255, 70, 160), Color.fromRGB(255, 170, 220), Particle.CHERRY_LEAVES),
+    GLUTTONY("Tham Ăn", Color.fromRGB(150, 50, 220), Color.fromRGB(255, 120, 40), Particle.DRAGON_BREATH),
+    SLOTH("Lười Biếng", Color.fromRGB(70, 140, 255), Color.fromRGB(170, 210, 255), Particle.SNOWFLAKE);
 
-    private final String id;
-    private final String display;
-    private final String suitName;
-    private final String perkName;
-    private final int rgb1;
-    private final int rgb2;
-    private final Particle mainParticle;
+    private final String displayName;
+    private final Color primaryColor;
+    private final Color secondaryColor;
     private final Particle accentParticle;
-    private final Material debris;
-    private final double tempo;
 
-    Sin(String id, String display, String suitName, String perkName, int rgb1, int rgb2,
-        Particle main, Particle accent, Material debris, double tempo) {
-        this.id = id;
-        this.display = display;
-        this.suitName = suitName;
-        this.perkName = perkName;
-        this.rgb1 = rgb1;
-        this.rgb2 = rgb2;
-        this.mainParticle = main;
-        this.accentParticle = accent;
-        this.debris = debris;
-        this.tempo = tempo;
+    Sin(String displayName, Color primaryColor, Color secondaryColor, Particle accentParticle) {
+        this.displayName = displayName;
+        this.primaryColor = primaryColor;
+        this.secondaryColor = secondaryColor;
+        this.accentParticle = accentParticle;
     }
 
-    public String id() { return id; }
-    public String display() { return display; }
-    public String suitName() { return suitName; }
-    public String perkName() { return perkName; }
-    public Color color1() { return Color.fromRGB(rgb1); }
-    public Color color2() { return Color.fromRGB(rgb2); }
-    public String hex1() { return String.format("#%06X", rgb1); }
-    public String hex2() { return String.format("#%06X", rgb2); }
-    public Particle mainParticle() { return mainParticle; }
-    public Particle accentParticle() { return accentParticle; }
-    public Material debris() { return debris; }
-    public double tempo() { return tempo; }
+    public String getDisplayName() {
+        return displayName;
+    }
 
-    private static final List<String> IDS = Arrays.stream(values()).map(Sin::id).toList();
+    public Color getPrimaryColor() {
+        return primaryColor;
+    }
 
-    public static List<String> ids() { return IDS; }
+    public Color getSecondaryColor() {
+        return secondaryColor;
+    }
 
-    public static Optional<Sin> byId(String s) {
-        if (s == null) return Optional.empty();
-        String k = s.toLowerCase(Locale.ROOT);
-        for (Sin sin : values()) if (sin.id.equals(k)) return Optional.of(sin);
-        return Optional.empty();
+    public Particle getAccentParticle() {
+        return accentParticle;
+    }
+
+    public static Sin fromId(String id) {
+        if (id == null) return null;
+        try {
+            Sin sin = Sin.valueOf(id.trim().toUpperCase());
+            return sin;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 }
